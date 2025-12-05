@@ -486,6 +486,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+
     cipherSelect.addEventListener("change", updateKeyFields);
     modeSelect.addEventListener("change", updateKeyFields);
     updateKeyFields();
@@ -550,6 +551,42 @@ document.addEventListener("DOMContentLoaded", () => {
     const outputBaudot = document.getElementById("outputBaudot");
     const runBaudot = document.getElementById("runBaudot");
 
+    const text1Wrapper = document.getElementById("text1Wrapper");
+    const text2Wrapper = document.getElementById("text2Wrapper");
+    const bits1Wrapper = document.getElementById("bits1Wrapper");
+    const bits2Wrapper = document.getElementById("bits2Wrapper");
+
+    function updateBaudotFields() {
+        const op = baudotOp.value;
+
+        // Hide all fields first
+        text1Wrapper.classList.add("hidden");
+        text2Wrapper.classList.add("hidden");
+        bits1Wrapper.classList.add("hidden");
+        bits2Wrapper.classList.add("hidden");
+
+        if (op === "Encode text to Baudot bits") {
+            text1Wrapper.classList.remove("hidden");
+
+        } else if (op === "Decode Baudot bits to text") {
+            bits1Wrapper.classList.remove("hidden");
+
+        } else if (op === "XOR two Baudot bitstrings") {
+            bits1Wrapper.classList.remove("hidden");
+            bits2Wrapper.classList.remove("hidden");
+
+        } else if (op === "Two-time pad known-plaintext attack") {
+            text1Wrapper.classList.remove("hidden");
+            bits1Wrapper.classList.remove("hidden");
+            bits2Wrapper.classList.remove("hidden");
+        }
+    }
+
+    baudotOp.addEventListener("change", updateBaudotFields);
+    updateBaudotFields();
+
+
+
     runBaudot.addEventListener("click", () => {
         const op = baudotOp.value;
         const t1 = text1.value || "";
@@ -566,8 +603,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 result = baudotDecode(b1);
             } else if (op === "XOR two Baudot bitstrings") {
                 if (!b1 || !b2) throw new Error("Enter both Bits 1 and Bits 2.");
-                result = xorBitstrings(b1, b2);
-            } else if (op === "Two-time pad known-plaintext attack") {
+                const bitsResult = xorBitstrings(b1, b2);
+                const decoded = baudotDecode(bitsResult);
+                result = bitsResult + "\nDecoded (Baudot): " + decoded;
+            }
+
+            else if (op === "Two-time pad known-plaintext attack") {
                 if (!t1 || !b1 || !b2) {
                     throw new Error("Need Text 1 (P1) and both ciphertext bitstrings (Bits 1 = C1, Bits 2 = C2).");
                 }

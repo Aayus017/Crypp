@@ -75,51 +75,52 @@
 
         <!-- Baudot Tab -->
         <section id="baudot" class="tab-content">
-            <div class="card">
-                <h3>Bletchley Park Baudot XOR</h3>
-                <p class="notes">
-                    Uses the Bletchley Park 5-bit teleprinter code and mod-2 addition (XOR).<br>
-                    Demonstrates one-time pad reuse (two-time pad) with a known plaintext attack.
-                </p>
+        <div class="card">
+            <h3>Bletchley Park Baudot XOR</h3>
+            <p class="notes">
+            Uses the Bletchley Park 5-bit teleprinter code and mod-2 addition (XOR).<br>
+            Demonstrates one-time pad reuse (two-time pad) with a known plaintext attack.
+            </p>
 
-                <div class="field">
-                    <label for="baudotOp">Operation</label>
-                    <select id="baudotOp">
-                        <option>Encode text to Baudot bits</option>
-                        <option>Decode Baudot bits to text</option>
-                        <option>XOR two Baudot bitstrings</option>
-                        <option>Two-time pad known-plaintext attack</option>
-                    </select>
-                </div>
-
-                <div class="field">
-                    <label for="text1">Text 1 (P1 or generic text)</label>
-                    <textarea id="text1" rows="2"></textarea>
-                </div>
-
-                <div class="field">
-                    <label for="text2">Text 2 (P2, used in demos)</label>
-                    <textarea id="text2" rows="2"></textarea>
-                </div>
-
-                <div class="field">
-                    <label for="bits1">Bits 1 (e.g., C1; 5-bit groups, spaces optional)</label>
-                    <textarea id="bits1" rows="2"></textarea>
-                </div>
-
-                <div class="field">
-                    <label for="bits2">Bits 2 (e.g., C2; 5-bit groups, spaces optional)</label>
-                    <textarea id="bits2" rows="2"></textarea>
-                </div>
-
-                <button id="runBaudot" class="primary-btn">Run Baudot Operation</button>
-
-                <div class="field">
-                    <label for="outputBaudot">Result</label>
-                    <textarea id="outputBaudot" rows="6" readonly></textarea>
-                </div>
+            <div class="field">
+            <label for="baudotOp">Operation</label>
+            <select id="baudotOp">
+                <option>Encode text to Baudot bits</option>
+                <option>Decode Baudot bits to text</option>
+                <option>XOR two Baudot bitstrings</option>
+                <option>Two-time pad known-plaintext attack</option>
+            </select>
             </div>
+
+            <div class="field" id="text1Wrapper">
+            <label for="text1">Text 1 (P1 or generic text)</label>
+            <textarea id="text1" rows="2"></textarea>
+            </div>
+
+            <div class="field hidden" id="text2Wrapper">
+            <label for="text2">Text 2 (P2, used in demos)</label>
+            <textarea id="text2" rows="2"></textarea>
+            </div>
+
+            <div class="field hidden" id="bits1Wrapper">
+            <label for="bits1">Bits 1 (e.g., C1; 5-bit groups, spaces optional)</label>
+            <textarea id="bits1" rows="2"></textarea>
+            </div>
+
+            <div class="field" id="bits2Wrapper">
+            <label for="bits2">Bits 2 (e.g., C2; 5-bit groups, spaces optional)</label>
+            <textarea id="bits2" rows="2"></textarea>
+            </div>
+
+            <button id="runBaudot" class="primary-btn">Run Baudot Operation</button>
+
+            <div class="field">
+            <label for="outputBaudot">Result</label>
+            <textarea id="outputBaudot" rows="6" readonly></textarea>
+            </div>
+        </div>
         </section>
+
     </main>
 </div>
 
