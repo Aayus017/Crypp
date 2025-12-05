@@ -1,0 +1,167 @@
+:root {
+    --nku-yellow: #ffcc00;
+    --bg-dark: #000000;
+    --bg-panel: #111111;
+    --bg-input: #181818;
+    --bg-output: #101010;
+    --text-main: #f5f5f5;
+    --text-muted: #cccccc;
+    --border-subtle: #333333;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+    margin: 0;
+    background: var(--bg-dark);
+    color: var(--text-main);
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 24px 16px 40px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    color: var(--nku-yellow);
+    margin: 0 0 4px;
+    font-size: 2rem;
+}
+
+header h2 {
+    margin: 0 0 6px;
+    font-weight: 500;
+    color: var(--text-main);
+}
+
+header .student {
+    margin: 0 0 12px;
+    color: var(--text-muted);
+}
+
+.tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--bg-panel);
+    border-radius: 12px;
+    padding: 4px;
+    border: 1px solid var(--nku-yellow);
+    margin-bottom: 16px;
+}
+
+.tab-button {
+    flex: 1;
+    padding: 8px 12px;
+    border: none;
+    background: transparent;
+    color: var(--text-main);
+    cursor: pointer;
+    border-radius: 9px;
+    font-weight: 500;
+}
+
+.tab-button.active {
+    background: var(--nku-yellow);
+    color: var(--bg-dark);
+}
+
+main {
+    margin-top: 8px;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.card {
+    background: var(--bg-panel);
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+    padding: 16px 16px 20px;
+}
+
+.card h3 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    color: var(--nku-yellow);
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.field {
+    margin-bottom: 12px;
+    flex: 1;
+    min-width: 180px;
+}
+
+label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.9rem;
+}
+
+textarea,
+input,
+select {
+    width: 100%;
+    background: var(--bg-input);
+    color: var(--text-main);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 8px;
+    font-size: 0.95rem;
+    resize: vertical;
+}
+
+textarea[readonly] {
+    background: var(--bg-output);
+}
+
+.primary-btn {
+    background: var(--nku-yellow);
+    color: var(--bg-dark);
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 4px;
+    margin-bottom: 10px;
+}
+
+.primary-btn:hover {
+    filter: brightness(1.1);
+}
+
+.notes {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.hidden {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .row {
+        flex-direction: column;
+    }
+}

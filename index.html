@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Crypp – NKU Cryptology Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>CRYPP</h1>
+        <h2>Classical Ciphers &amp; Bletchley Baudot XOR</h2>
+    </header>
+
+    <nav class="tabs">
+        <button class="tab-button active" data-tab="classical">Classical Ciphers</button>
+        <button class="tab-button" data-tab="baudot">Bletchley Baudot XOR</button>
+    </nav>
+
+    <main>
+        <!-- Classical Ciphers Tab -->
+        <section id="classical" class="tab-content active">
+            <div class="card">
+                <h3>Classical Ciphers</h3>
+
+                <div class="row">
+                    <div class="field">
+                        <label for="cipherSelect">Cipher</label>
+                        <select id="cipherSelect">
+                            <option>Caesar</option>
+                            <option>Multiplicative</option>
+                            <option>Affine</option>
+                            <option>Vigenere</option>
+                            <option>Autokey</option>
+                            <option>Playfair</option>
+                            <option>Columnar</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="modeSelect">Mode</label>
+                        <select id="modeSelect">
+                            <option>Encrypt</option>
+                            <option>Decrypt</option>
+                            <option>Bruteforce (Caesar only)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="inputText">Input Text</label>
+                    <textarea id="inputText" rows="4" placeholder="Enter plaintext or ciphertext here."></textarea>
+                </div>
+
+                <div id="keyRow" class="row">
+                    <div class="field" id="key1Wrapper">
+                        <label id="key1Label" for="key1Input">Key</label>
+                        <input id="key1Input" type="text" placeholder="Integer shift 0–25">
+                    </div>
+
+                    <div class="field hidden" id="key2Wrapper">
+                        <label id="key2Label" for="key2Input">Key 2</label>
+                        <input id="key2Input" type="text" placeholder="Integer a (additive)">
+                    </div>
+                </div>
+
+                <button id="runClassical" class="primary-btn">Run Cipher</button>
+
+                <div class="field">
+                    <label for="outputClassical">Output</label>
+                    <textarea id="outputClassical" rows="6" readonly></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- Baudot Tab -->
+        <section id="baudot" class="tab-content">
+            <div class="card">
+                <h3>Bletchley Park Baudot XOR</h3>
+                <p class="notes">
+                    Uses the Bletchley Park 5-bit teleprinter code and mod-2 addition (XOR).<br>
+                    Demonstrates one-time pad reuse (two-time pad) with a known plaintext attack.
+                </p>
+
+                <div class="field">
+                    <label for="baudotOp">Operation</label>
+                    <select id="baudotOp">
+                        <option>Encode text to Baudot bits</option>
+                        <option>Decode Baudot bits to text</option>
+                        <option>XOR two Baudot bitstrings</option>
+                        <option>Two-time pad known-plaintext attack</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="text1">Text 1 (P1 or generic text)</label>
+                    <textarea id="text1" rows="2"></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="text2">Text 2 (P2, used in demos)</label>
+                    <textarea id="text2" rows="2"></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="bits1">Bits 1 (e.g., C1; 5-bit groups, spaces optional)</label>
+                    <textarea id="bits1" rows="2"></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="bits2">Bits 2 (e.g., C2; 5-bit groups, spaces optional)</label>
+                    <textarea id="bits2" rows="2"></textarea>
+                </div>
+
+                <button id="runBaudot" class="primary-btn">Run Baudot Operation</button>
+
+                <div class="field">
+                    <label for="outputBaudot">Result</label>
+                    <textarea id="outputBaudot" rows="6" readonly></textarea>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
